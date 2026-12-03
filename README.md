@@ -79,9 +79,9 @@ Apple Pay and Google Pay are a separate payment method (code `authnetcim_wallet`
 CIM account. It is installed with the extension and stays disabled until configured. It uses the API credentials,
 sandbox setting, card types, and line item settings from the **Authorize.net CIM** section, so configure that first.
 
-Settings are under **Stores > Settings > Configuration > Sales > Payment Methods > Authorize.net CIM - Apple Pay /
-Google Pay**. Set **Enabled** to Yes, then enable and configure each wallet you want to offer. A wallet is only
-offered once all of its required settings are filled in.
+Settings are under **Stores > Settings > Configuration > Sales > Payment Methods > Authorize.net - Apple Pay / Google
+Pay**. Set **Enabled** to Yes, then enable and configure each wallet you want to offer. A wallet is only offered once
+all of its required settings are filled in.
 
 ### Authorize.net prerequisites
 
@@ -169,7 +169,7 @@ in Apple Wallet.
 * Wallet payments are single-use tokens. No CIM profile or stored card is created, so a wallet payment cannot be
   reused for reorders, subscriptions, or order edits.
 * **Payment Action** 'Authorize' allows one capture per authorization: partial invoicing is not supported, and an
-  expired authorization cannot be reauthorized. 'Capture' charges the order immediately.
+  expired authorization cannot be reauthorized. 'Authorize and Capture' charges the order immediately.
 * Refunds are made online by credit memo. A full refund of a transaction that has not settled yet is voided instead.
   A partial refund must wait until the transaction settles.
 * If checkout fails after the payment went through (for example, the order could not be saved), the authorization or
@@ -185,7 +185,7 @@ in Apple Wallet.
 
 ### Hyvä Checkout and GraphQL
 
-* Hyvä Checkout: install ParadoxLabs_AuthnetcimHyvaCheckout (`paradoxlabs/authnetcim-hyva-checkout`) version 3.2 or
+* Hyvä Checkout: install ParadoxLabs_AuthnetcimHyvaCheckout (`paradoxlabs/authnetcim-hyva-checkout`) version 3.3 or
   later.
 * GraphQL / headless:
   * Query `authnetcimWalletConfig(cart_id)` returns the wallet settings and base-currency total for a cart.

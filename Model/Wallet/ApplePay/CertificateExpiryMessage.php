@@ -117,8 +117,8 @@ class CertificateExpiryMessage implements MessageInterface
         }
 
         $text[] = __(
-            'Renew the Merchant Identity certificate in your Apple Developer account, then update it in the'
-            . ' Authorize.net CIM - Apple Pay / Google Pay payment settings.'
+            'To renew, generate a new certificate request in the Authorize.net - Apple Pay / Google Pay payment'
+            . ' settings, create the certificate in your Apple Developer account, then upload it there.'
         );
 
         return implode(' ', array_map('strval', $text));

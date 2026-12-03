@@ -117,7 +117,7 @@
                     <label>Payment Action</label>
                     <source_model>ParadoxLabs\TokenBase\Model\Source\PaymentAction</source_model>
                     <attribute type="shared">1</attribute>
-                    <comment>This controls what happens upon checkout. 'Authorize' means funds will be reserved for several days, until the order is invoiced. 'Capture' means funds will be immediately withdrawn.</comment>
+                    <comment>This controls what happens upon checkout. 'Authorize' means funds will be reserved for several days, until the order is invoiced. 'Authorize and Capture' means funds will be immediately withdrawn.</comment>
                 </field>
                 <field id="order_status" translate="label comment" type="select" sortOrder="3020" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
                     <label>New Order Status</label>
@@ -241,7 +241,7 @@
                 <field id="payment_action" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
                     <label>Payment Action</label>
                     <source_model>ParadoxLabs\Authnetcim\Model\Source\WalletPaymentAction</source_model>
-                    <comment>'Authorize' reserves funds until the order is invoiced (full invoice only: wallet payments cannot be reauthorized). 'Capture' takes funds immediately.</comment>
+                    <comment>'Authorize' reserves funds until the order is invoiced (full invoice only: wallet payments cannot be reauthorized). 'Authorize and Capture' takes funds immediately.</comment>
                 </field>
                 <field id="allowspecific" translate="label" type="allowspecific" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
                     <label>Payment from Applicable Countries</label>
@@ -506,7 +506,7 @@
                     <label>Payment Action</label>
                     <source_model>ParadoxLabs\TokenBase\Model\Source\PaymentAction</source_model>
                     <attribute type="shared">1</attribute>
-                    <comment>This controls what happens upon checkout. 'Authorize' means funds will be reserved for several days, until the order is invoiced. 'Capture' means funds will be immediately withdrawn.</comment>
+                    <comment>This controls what happens upon checkout. 'Authorize' means funds will be reserved for several days, until the order is invoiced. 'Authorize and Capture' means funds will be immediately withdrawn.</comment>
                 </field>
                 <field id="order_status" translate="label comment" type="select" sortOrder="2030" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
                     <label>New Order Status</label>
