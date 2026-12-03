@@ -92,8 +92,9 @@ all of its required settings are filled in.
 ### Google Pay
 
 1. Enable Google Pay in Authorize.net under **Account > Digital Payment Solutions > Google Pay**.
-2. **Authorize.net Payment Gateway ID**: enter the numeric Payment Gateway ID shown on your Authorize.net Merchant
-   Interface home page. **This is not your API Login ID.** The API Login ID will not work here.
+2. **Authorize.net Payment Gateway ID**: enter the numeric Payment Gateway ID. In the Authorize.net Merchant
+   Interface, click your initials at the top right; the pop-up shows the Gateway ID. In the classic interface, it is
+   under **Account > Merchant Profile**. **This is not your API Login ID.** The API Login ID will not work here.
 3. **Google Merchant ID**: required for live payments. Register your business in the Google Pay & Wallet Console
    (formerly the Google Pay Business Console), complete Google's integration review, and enter the merchant ID it
    gives you. Google Pay is not offered in live mode until this is set.
@@ -152,8 +153,9 @@ encrypted for one Payment Processing certificate, so one Merchant ID can't serve
    the `apple-developer-merchantid-domain-association` file Apple gives you into **Domain Verification File Contents**,
    save, then click Verify in Apple Developer. Magento serves the file at
    `/.well-known/apple-developer-merchantid-domain-association`.
-   * Apple's servers (`17.0.0.0/8`) must be able to reach that URL. On a password- or IP-restricted site, such as
-     staging, allow them for that path.
+   * Apple's servers must be able to reach that URL. On a password- or IP-restricted site, such as staging, allow
+     [Apple's published IP addresses](https://developer.apple.com/documentation/applepayontheweb/setting-up-your-server)
+     for that path.
    * If a file already exists at that path in your web root, the web server serves it instead, so update or remove
      it. If your web server does not pass that path to Magento, put the file at
      `pub/.well-known/apple-developer-merchantid-domain-association` instead.

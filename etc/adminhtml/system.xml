@@ -341,7 +341,7 @@
                 </field>
                 <field id="applepay_domain_association" translate="label comment" type="textarea" sortOrder="1100" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Domain Verification File Contents</label>
-                    <comment><![CDATA[You can paste the contents of the <em>apple-developer-merchantid-domain-association</em> file Apple provides when you register this store's domain. It will be served at /.well-known/apple-developer-merchantid-domain-association, which Apple's servers must be able to reach (allow 17.0.0.0/8 if the site is IP-restricted). If your web server does not route that path to Magento, place the file at pub/.well-known/ instead.]]></comment>
+                    <comment><![CDATA[You can paste the contents of the <em>apple-developer-merchantid-domain-association</em> file Apple provides when you register this store's domain. It will be served at /.well-known/apple-developer-merchantid-domain-association, which Apple's servers must be able to reach (if the site is IP-restricted, allow <a href="https://developer.apple.com/documentation/applepayontheweb/setting-up-your-server" target="_blank">Apple's published IP addresses</a>). If your web server does not route that path to Magento, place the file at pub/.well-known/ instead.]]></comment>
                     <depends>
                         <field id="applepay_active">1</field>
                     </depends>
@@ -364,7 +364,7 @@
                 </field>
                 <field id="googlepay_gateway_merchant_id" translate="label comment" type="text" sortOrder="2020" showInDefault="1" showInWebsite="1" showInStore="0">
                     <label>Authorize.net Payment Gateway ID</label>
-                    <comment>Numeric ID shown on your Authorize.net Merchant Interface home page. Sent to Google as the gatewayMerchantId.</comment>
+                    <comment>Numeric Gateway ID: in the Authorize.net Merchant Interface, click your initials (top right). Not your API Login ID. Sent to Google as the gatewayMerchantId.</comment>
                     <frontend_class>validate-digits</frontend_class>
                     <depends>
                         <field id="googlepay_active">1</field>
