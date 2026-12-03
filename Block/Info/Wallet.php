@@ -23,8 +23,13 @@ declare(strict_types=1);
 
 namespace ParadoxLabs\Authnetcim\Block\Info;
 
+use Magento\Framework\App\Area;
+use Magento\Framework\App\State;
 use Magento\Framework\Phrase;
+use Magento\Framework\View\Element\Template\Context;
 use Magento\Payment\Block\ConfigurableInfo;
+use Magento\Payment\Gateway\ConfigInterface;
+use Throwable;
 use ParadoxLabs\Authnetcim\Model\Wallet\WalletType;
 
 /**
@@ -32,6 +37,47 @@ use ParadoxLabs\Authnetcim\Model\Wallet\WalletType;
  */
 class Wallet extends ConfigurableInfo
 {
+    /**
+     * @param Context $context
+     * @param ConfigInterface $config
+     * @param State $appState
+     * @param array $data
+     */
+    public function __construct(
+        Context $context,
+        ConfigInterface $config,
+        private readonly State $appState,
+        array $data = [],
+    ) {
+        parent::__construct(
+            $context,
+            $config,
+            $data
+        );
+    }
+
+    /**
+     * Show the private transaction details (AVS, auth code, transaction ID) only in the admin area.
+     *
+     * Core derives this from the payment method's store, which is set to the order's store as soon as anything in
+     * the admin touches the method instance; that would hide the details from admins. An explicit is_secure_mode
+     * (e.g. email and storefront rendering) still wins. With no area set, it stays secure.
+     *
+     * @return bool
+     */
+    public function getIsSecureMode()
+    {
+        if ($this->hasIsSecureMode()) {
+            return (bool)(int)$this->_getData('is_secure_mode');
+        }
+
+        try {
+            return $this->appState->getAreaCode() !== Area::AREA_ADMINHTML;
+        } catch (Throwable) {
+            return true;
+        }
+    }
+
     /**
      * @param string $field
      * @return Phrase
