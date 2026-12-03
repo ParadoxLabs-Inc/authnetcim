@@ -38,8 +38,8 @@ class AdditionalDataProvider implements AdditionalDataProviderInterface
     private const FIELDS = [
         'wallet_type',
         'wallet_token',
-        'card_display',
         'wallet_amount',
+        'card_display',
     ];
 
     /**

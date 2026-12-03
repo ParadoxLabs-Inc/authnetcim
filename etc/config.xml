@@ -130,7 +130,7 @@
             <authnetcim_wallet>
                 <active>0</active>
                 <model>ParadoxLabs\Authnetcim\Gateway\Wallet\VirtualFacade</model>
-                <title>Apple Pay / Google Pay</title>
+                <title>Apple Pay or Google Pay</title>
                 <payment_action>authorize</payment_action>
                 <allowspecific>0</allowspecific>
                 <sort_order>5</sort_order>
@@ -138,12 +138,12 @@
                 <applepay_active>1</applepay_active>
                 <applepay_merchant_identifier/>
                 <applepay_display_name/>
+                <applepay_button_style>black</applepay_button_style>
+                <applepay_button_type>plain</applepay_button_type>
                 <applepay_identity_cert/>
                 <applepay_identity_key backend_model="Magento\Config\Model\Config\Backend\Encrypted"/>
                 <applepay_domain_association/>
                 <applepay_initiative_domains/>
-                <applepay_button_style>black</applepay_button_style>
-                <applepay_button_type>plain</applepay_button_type>
                 <!-- Google Pay -->
                 <googlepay_active>1</googlepay_active>
                 <googlepay_gateway_merchant_id/>

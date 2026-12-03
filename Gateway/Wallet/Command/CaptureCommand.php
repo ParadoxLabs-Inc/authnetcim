@@ -74,7 +74,7 @@ class CaptureCommand extends AbstractCommand
 
         $this->logResponse($response);
 
-        // Set transaction id iff different from the parent -- use Magento's generated ID otherwise.
+        // Set transaction ID iff different from the parent -- use Magento's generated ID otherwise.
         if ($payment->getParentTransactionId() != $response->getTransactionId()) {
             $payment->setTransactionId(
                 $this->responseHandler->getUniqueTransactionId($payment, (string)$response->getTransactionId())

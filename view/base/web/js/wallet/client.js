@@ -228,10 +228,10 @@
                     walletData = {
                         wallet_type: 'applepay',
                         wallet_token: base64(JSON.stringify(token.paymentData)),
+                        wallet_amount: formatAmount(order.amount),
                         card_display: token.paymentMethod && token.paymentMethod.displayName
-                            ? token.paymentMethod.displayName
-                            : '',
-                        wallet_amount: formatAmount(order.amount)
+                                      ? token.paymentMethod.displayName
+                                      : ''
                     };
 
                 placing = true;
@@ -428,8 +428,8 @@
             return placeOrder({
                 wallet_type: 'googlepay',
                 wallet_token: base64(method.tokenizationData.token),
-                card_display: method.description || '',
-                wallet_amount: formatAmount(order.amount)
+                wallet_amount: formatAmount(order.amount),
+                card_display: method.description || ''
             });
         });
     };

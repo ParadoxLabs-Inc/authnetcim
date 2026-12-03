@@ -229,8 +229,8 @@
                 </field>
             </group>
             <group id="authnetcim_wallet" translate="label comment" type="text" sortOrder="34" showInDefault="1" showInWebsite="1" showInStore="1">
-                <label>Authorize.net CIM - Apple Pay / Google Pay</label>
-                <comment><![CDATA[Digital wallet payments through your Authorize.net CIM account. Uses the API credentials, sandbox setting, card types, and line item settings from <strong>Authorize.net CIM</strong> above. Wallet payments are single-use: they are never stored as a saved card, so they cannot be used for subscriptions, reorders, or reauthorizing a partial invoice.<br><br>Before enabling a wallet, sign up for it in the Authorize.net Merchant Interface under <em>Account &gt; Digital Payment Solutions</em>.]]></comment>
+                <label>Authorize.net - Apple Pay / Google Pay</label>
+                <comment><![CDATA[Digital wallet payments through your Authorize.net account. Uses the API credentials, sandbox setting, card types, and line item settings from <strong>Authorize.net CIM</strong> above. Wallet payments are single-use: they are never available as a saved card, so they cannot be used for subscriptions or reorders.<br><br>Before enabling a wallet, sign up for it in the Authorize.net Merchant Interface under <em>Account &gt; Digital Payment Solutions</em>.]]></comment>
                 <field id="active" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Enabled</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
@@ -241,7 +241,7 @@
                 <field id="payment_action" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
                     <label>Payment Action</label>
                     <source_model>ParadoxLabs\TokenBase\Model\Source\PaymentAction</source_model>
-                    <comment>'Authorize' reserves funds until the order is invoiced (one invoice only: wallet payments cannot be reauthorized). 'Capture' withdraws funds immediately.</comment>
+                    <comment>'Authorize' reserves funds until the order is invoiced (full invoice only: wallet payments cannot be reauthorized). 'Capture' takes funds immediately.</comment>
                 </field>
                 <field id="allowspecific" translate="label" type="allowspecific" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
                     <label>Payment from Applicable Countries</label>
@@ -272,7 +272,7 @@
                 <field id="applepay_active" translate="label comment" type="select" sortOrder="1010" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
                     <label>Enable Apple Pay</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
-                    <comment><![CDATA[Requires an Apple Developer account and an Authorize.net processor that supports Apple Pay. Your Merchant ID needs two certificates:<br>&bull; <strong>Payment Processing</strong>: set up in Authorize.net under <em>Account &gt; Digital Payment Solutions &gt; Apple Pay</em>. Stays there.<br>&bull; <strong>Merchant Identity</strong>: you create it, and upload it below.<br>See the extension README for step-by-step setup.]]></comment>
+                    <comment><![CDATA[Requires an Apple Developer account and an Authorize.net processor that supports Apple Pay. Your Merchant ID needs two certificates:<br>&bull; <strong>Payment Processing</strong>: set up in Authorize.net under <em>Account &gt; Digital Payment Solutions &gt; Apple Pay</em>. Stays there.<br>&bull; <strong>Merchant Identity</strong>: you create it, and upload it below.<br>See the user guide for step-by-step instructions.]]></comment>
                 </field>
                 <field id="applepay_merchant_identifier" translate="label comment" type="text" sortOrder="1020" showInDefault="1" showInWebsite="1" showInStore="0">
                     <label>Apple Merchant ID</label>
@@ -288,47 +288,7 @@
                         <field id="applepay_active">1</field>
                     </depends>
                 </field>
-                <field id="applepay_identity_status" translate="label comment" sortOrder="1035" showInDefault="1" showInWebsite="1" showInStore="0">
-                    <label>Merchant Identity Certificate</label>
-                    <frontend_model>ParadoxLabs\Authnetcim\Block\Adminhtml\Config\ApplePayCertificateStatus</frontend_model>
-                    <comment><![CDATA[<strong>Generate New Certificate Request</strong> creates a private key on this server (stored encrypted, never shown) and downloads its certificate request (.csr). In Apple Developer, open your Merchant ID, create an <strong>Apple Pay Merchant Identity Certificate</strong> with that file, then upload the .cer file Apple gives you below and save. Your current certificate keeps working until then. Renew the same way.]]></comment>
-                    <depends>
-                        <field id="applepay_active">1</field>
-                    </depends>
-                </field>
-                <field id="applepay_identity_cert_file" translate="label comment" type="file" sortOrder="1038" showInDefault="1" showInWebsite="1" showInStore="0">
-                    <label>Upload Merchant Identity Certificate (.cer)</label>
-                    <frontend_model>ParadoxLabs\Authnetcim\Block\Adminhtml\Config\ApplePayCertificateFile</frontend_model>
-                    <backend_model>ParadoxLabs\Authnetcim\Model\Config\Backend\ApplePayCertificateFile</backend_model>
-                    <comment><![CDATA[The merchant_id.cer file from Apple for the certificate request generated above. Replaces the current certificate when you save.]]></comment>
-                    <depends>
-                        <field id="applepay_active">1</field>
-                    </depends>
-                </field>
-                <!-- Not shown in admin: the .cer upload saves these. Set with bin/magento config:set for a certificate request made outside Magento. -->
-                <field id="applepay_identity_cert" translate="label" type="textarea" sortOrder="1040" showInDefault="0" showInWebsite="0" showInStore="0">
-                    <label>Merchant Identity Certificate (PEM)</label>
-                    <backend_model>ParadoxLabs\Authnetcim\Model\Config\Backend\ApplePayCertificate</backend_model>
-                </field>
-                <field id="applepay_identity_key" translate="label" type="obscure" sortOrder="1050" showInDefault="0" showInWebsite="0" showInStore="0">
-                    <label>Merchant Identity Private Key (PEM)</label>
-                    <backend_model>ParadoxLabs\Authnetcim\Model\Config\Backend\ApplePayPrivateKey</backend_model>
-                </field>
-                <field id="applepay_domain_association" translate="label comment" type="textarea" sortOrder="1060" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Domain Verification File Contents</label>
-                    <comment><![CDATA[Paste the contents of the <em>apple-developer-merchantid-domain-association</em> file Apple provides when you register this store's domain. It will be served at /.well-known/apple-developer-merchantid-domain-association, which Apple's servers must be able to reach (allow 17.0.0.0/8 if the site is IP-restricted). If your web server does not route that path to Magento, place the file at pub/.well-known/ instead.]]></comment>
-                    <depends>
-                        <field id="applepay_active">1</field>
-                    </depends>
-                </field>
-                <field id="applepay_initiative_domains" translate="label comment" type="text" sortOrder="1070" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Headless Storefront Domains</label>
-                    <comment>Headless/PWA only: comma-separated storefront domains allowed for Apple Pay merchant validation through GraphQL. Leave blank for standard Magento storefronts.</comment>
-                    <depends>
-                        <field id="applepay_active">1</field>
-                    </depends>
-                </field>
-                <field id="applepay_button_style" translate="label" type="select" sortOrder="1080" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                <field id="applepay_button_style" translate="label" type="select" sortOrder="1040" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
                     <label>Button Style</label>
                     <options>
                         <option label="Black">black</option>
@@ -339,7 +299,7 @@
                         <field id="applepay_active">1</field>
                     </depends>
                 </field>
-                <field id="applepay_button_type" translate="label" type="select" sortOrder="1090" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                <field id="applepay_button_type" translate="label" type="select" sortOrder="1050" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
                     <label>Button Type</label>
                     <options>
                         <option label="Apple Pay (plain)">plain</option>
@@ -349,6 +309,46 @@
                         <option label="Order with Apple Pay">order</option>
                         <option label="Continue with Apple Pay">continue</option>
                     </options>
+                    <depends>
+                        <field id="applepay_active">1</field>
+                    </depends>
+                </field>
+                <field id="applepay_identity_status" translate="label comment" sortOrder="1060" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Merchant Identity Certificate</label>
+                    <frontend_model>ParadoxLabs\Authnetcim\Block\Adminhtml\Config\ApplePayCertificateStatus</frontend_model>
+                    <comment><![CDATA[<strong>Generate New Certificate Request</strong> creates a private key on this server (encrypted, never shown) and downloads its certificate request (.csr). In Apple Developer, open your Merchant ID, create an <strong>Apple Pay Merchant Identity Certificate</strong> with that file, and Apple will give you a new .cer file. Upload the .cer file Apple gives you below and save. Your current certificate keeps working until then. It expires periodically; renew it the same way.]]></comment>
+                    <depends>
+                        <field id="applepay_active">1</field>
+                    </depends>
+                </field>
+                <field id="applepay_identity_cert_file" translate="label comment" type="file" sortOrder="1070" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Upload Merchant Identity Certificate (.cer)</label>
+                    <frontend_model>ParadoxLabs\Authnetcim\Block\Adminhtml\Config\ApplePayCertificateFile</frontend_model>
+                    <backend_model>ParadoxLabs\Authnetcim\Model\Config\Backend\ApplePayCertificateFile</backend_model>
+                    <comment><![CDATA[The merchant_id.cer file from Apple for the certificate request you generate above. Replaces the current certificate when you save.]]></comment>
+                    <depends>
+                        <field id="applepay_active">1</field>
+                    </depends>
+                </field>
+                <!-- Not shown in admin: the .cer upload saves these. Set with bin/magento config:set for a certificate request made outside Magento. -->
+                <field id="applepay_identity_cert" translate="label" type="textarea" sortOrder="1080" showInDefault="0" showInWebsite="0" showInStore="0">
+                    <label>Merchant Identity Certificate (PEM)</label>
+                    <backend_model>ParadoxLabs\Authnetcim\Model\Config\Backend\ApplePayCertificate</backend_model>
+                </field>
+                <field id="applepay_identity_key" translate="label" type="obscure" sortOrder="1090" showInDefault="0" showInWebsite="0" showInStore="0">
+                    <label>Merchant Identity Private Key (PEM)</label>
+                    <backend_model>ParadoxLabs\Authnetcim\Model\Config\Backend\ApplePayPrivateKey</backend_model>
+                </field>
+                <field id="applepay_domain_association" translate="label comment" type="textarea" sortOrder="1100" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Domain Verification File Contents</label>
+                    <comment><![CDATA[You can paste the contents of the <em>apple-developer-merchantid-domain-association</em> file Apple provides when you register this store's domain. It will be served at /.well-known/apple-developer-merchantid-domain-association, which Apple's servers must be able to reach (allow 17.0.0.0/8 if the site is IP-restricted). If your web server does not route that path to Magento, place the file at pub/.well-known/ instead.]]></comment>
+                    <depends>
+                        <field id="applepay_active">1</field>
+                    </depends>
+                </field>
+                <field id="applepay_initiative_domains" translate="label comment" type="text" sortOrder="1110" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Headless Storefront Domains</label>
+                    <comment>Headless/PWA only: comma-separated storefront domains allowed for Apple Pay merchant validation through GraphQL. Leave blank unless you know this applies to you.</comment>
                     <depends>
                         <field id="applepay_active">1</field>
                     </depends>
@@ -372,7 +372,7 @@
                 </field>
                 <field id="googlepay_merchant_id" translate="label comment" type="text" sortOrder="2030" showInDefault="1" showInWebsite="1" showInStore="0">
                     <label>Google Merchant ID</label>
-                    <comment>Required for live payments. Not needed in sandbox (Google TEST environment).</comment>
+                    <comment>Required for live payments; not needed in sandbox (Google TEST environment).</comment>
                     <depends>
                         <field id="googlepay_active">1</field>
                     </depends>

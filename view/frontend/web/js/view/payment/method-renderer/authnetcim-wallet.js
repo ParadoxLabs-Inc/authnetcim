@@ -243,8 +243,8 @@ define(
                     'additional_data': this.walletData ? {
                         'wallet_type': this.walletData.wallet_type,
                         'wallet_token': this.walletData.wallet_token,
-                        'card_display': this.walletData.card_display,
-                        'wallet_amount': this.walletData.wallet_amount
+                        'wallet_amount': this.walletData.wallet_amount,
+                        'card_display': this.walletData.card_display
                     } : null
                 };
             }
