@@ -316,7 +316,7 @@
                 <field id="applepay_identity_status" translate="label comment" sortOrder="1060" showInDefault="1" showInWebsite="1" showInStore="0">
                     <label>Merchant Identity Certificate</label>
                     <frontend_model>ParadoxLabs\Authnetcim\Block\Adminhtml\Config\ApplePayCertificateStatus</frontend_model>
-                    <comment><![CDATA[<strong>Generate New Certificate Request</strong> creates a private key on this server (encrypted, never shown) and downloads its certificate request (.csr). In Apple Developer, open your Merchant ID, create an <strong>Apple Pay Merchant Identity Certificate</strong> with that file, and Apple will give you a new .cer file. Upload the .cer file Apple gives you below and save. Your current certificate keeps working until then. It expires periodically; renew it the same way.]]></comment>
+                    <comment><![CDATA[<strong>Generate Certificate Request</strong> (or <strong>Generate New Certificate Request</strong> to renew) creates a private key on this server (encrypted, never shown) and downloads its certificate request (.csr). In Apple Developer, open your Merchant ID, create an <strong>Apple Pay Merchant Identity Certificate</strong> with that file, and Apple will give you a new .cer file. Upload the .cer file Apple gives you below and save. Your current certificate keeps working until then. It expires periodically; renew it the same way.]]></comment>
                     <depends>
                         <field id="applepay_active">1</field>
                     </depends>
