@@ -240,7 +240,7 @@
                 </field>
                 <field id="payment_action" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
                     <label>Payment Action</label>
-                    <source_model>ParadoxLabs\TokenBase\Model\Source\PaymentAction</source_model>
+                    <source_model>ParadoxLabs\Authnetcim\Model\Source\WalletPaymentAction</source_model>
                     <comment>'Authorize' reserves funds until the order is invoiced (full invoice only: wallet payments cannot be reauthorized). 'Capture' takes funds immediately.</comment>
                 </field>
                 <field id="allowspecific" translate="label" type="allowspecific" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
