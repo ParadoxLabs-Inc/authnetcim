@@ -36,6 +36,7 @@ use Magento\Framework\App\RouterInterface;
 class Router implements RouterInterface
 {
     public const DOMAIN_ASSOCIATION_PATH = '.well-known/apple-developer-merchantid-domain-association';
+    public const DOMAIN_ASSOCIATION_PATH_TXT = self::DOMAIN_ASSOCIATION_PATH . '.txt';
 
     /**
      * @param ActionFactory $actionFactory
@@ -52,7 +53,9 @@ class Router implements RouterInterface
     public function match(RequestInterface $request)
     {
         /** @var Http $request */
-        if (trim((string)$request->getPathInfo(), '/') !== self::DOMAIN_ASSOCIATION_PATH
+        $path = trim((string)$request->getPathInfo(), '/');
+
+        if (!in_array($path, [self::DOMAIN_ASSOCIATION_PATH, self::DOMAIN_ASSOCIATION_PATH_TXT], true)
             || $request->getModuleName() === 'authnetcim') {
             return null;
         }

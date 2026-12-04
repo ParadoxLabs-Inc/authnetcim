@@ -152,13 +152,13 @@ encrypted for one Payment Processing certificate, so one Merchant ID can't serve
 4. **Domain verification.** In Apple Developer, add each storefront domain to the Merchant ID. Paste the contents of
    the `apple-developer-merchantid-domain-association` file Apple gives you into **Domain Verification File Contents**,
    save, then click Verify in Apple Developer. Magento serves the file at
-   `/.well-known/apple-developer-merchantid-domain-association`.
+   `/.well-known/apple-developer-merchantid-domain-association`, with or without a `.txt` extension.
    * Apple's servers must be able to reach that URL. On a password- or IP-restricted site, such as staging, allow
      [Apple's published IP addresses](https://developer.apple.com/documentation/applepayontheweb/setting-up-your-server)
      for that path.
    * If a file already exists at that path in your web root, the web server serves it instead, so update or remove
-     it. If your web server does not pass that path to Magento, put the file at
-     `pub/.well-known/apple-developer-merchantid-domain-association` instead.
+     it. If your web server does not pass that path to Magento, put the file in `pub/.well-known/` instead, using
+     the filename shown on Apple's Verify page (with or without `.txt`).
 5. **Headless Storefront Domains**: headless/PWA storefronts only. Enter the storefront domains (comma-separated) that
    are allowed to request Apple Pay merchant validation through GraphQL. Leave blank for standard Magento storefronts.
 

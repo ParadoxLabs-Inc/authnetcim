@@ -341,7 +341,7 @@
                 </field>
                 <field id="applepay_domain_association" translate="label comment" type="textarea" sortOrder="1100" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Domain Verification File Contents</label>
-                    <comment><![CDATA[You can paste the contents of the <em>apple-developer-merchantid-domain-association</em> file Apple provides when you register this store's domain. It will be served at /.well-known/apple-developer-merchantid-domain-association, which Apple's servers must be able to reach (if the site is IP-restricted, allow <a href="https://developer.apple.com/documentation/applepayontheweb/setting-up-your-server" target="_blank">Apple's published IP addresses</a>). If your web server does not route that path to Magento, place the file at pub/.well-known/ instead.]]></comment>
+                    <comment><![CDATA[You can paste the contents of the <em>apple-developer-merchantid-domain-association</em> file Apple provides when you register this store's domain. It will be served at /.well-known/apple-developer-merchantid-domain-association (with or without .txt), which Apple's servers must be able to reach (if the site is IP-restricted, allow <a href="https://developer.apple.com/documentation/applepayontheweb/setting-up-your-server" target="_blank">Apple's published IP addresses</a>). If your web server does not route that path to Magento, place the file in pub/.well-known/ instead, using the filename shown on Apple's Verify page.]]></comment>
                     <depends>
                         <field id="applepay_active">1</field>
                     </depends>

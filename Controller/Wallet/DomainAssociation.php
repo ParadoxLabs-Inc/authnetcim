@@ -33,7 +33,7 @@ use Magento\Store\Model\StoreManagerInterface;
 use ParadoxLabs\Authnetcim\Model\Wallet\Config;
 
 /**
- * Serve the Apple Pay domain verification file (/.well-known/apple-developer-merchantid-domain-association).
+ * Serve the Apple Pay domain verification file (/.well-known/apple-developer-merchantid-domain-association, with or without .txt).
  *
  * @see \ParadoxLabs\Authnetcim\Controller\Router
  */
