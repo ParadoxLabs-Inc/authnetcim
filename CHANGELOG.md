@@ -1,5 +1,19 @@
 # ParadoxLabs_Authnetcim Changelog
 
+## 6.2.0 - Dec 3, 2026: Apple Pay and Google Pay
+
+- Added Apple Pay and Google Pay as a new payment method (`authnetcim_wallet`), available on Luma checkout, Hyvä
+  Checkout (via ParadoxLabs_AuthnetcimHyvaCheckout 3.3+), and GraphQL. Disabled by default; configure under
+  Stores > Configuration > Sales > Payment Methods > Authorize.net - Apple Pay / Google Pay. Requires Digital
+  Payment Solutions on the Authorize.net account.
+  - Wallet payments are single-use tokens: no CIM profile or stored card is created, and only one capture per
+    authorization is supported.
+  - Apple Pay setup is done in admin: generate the certificate request, upload the `.cer` from Apple. The certificate
+    is validated on upload, its status is shown on the settings page, and an admin notice warns 30 days before it
+    expires.
+  - Wallet orders are refused if the total changed after the customer approved payment, and the wallet transaction is
+    voided automatically if checkout fails after payment.
+
 ## 6.1.0 - Sep 15, 2026
 
 - Changed the credit card and eCheck methods to declare themselves as gateway payment methods, for better online refund handling.
