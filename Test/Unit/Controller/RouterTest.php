@@ -99,6 +99,24 @@ class RouterTest extends TestCase
         $this->assertNull($this->router->match($request));
     }
 
+    /**
+     * With Apple Pay disabled, the wallet controller forwards to the 404 page and the default router resets the module
+     * to 'cms'. Matching that request again would loop until Magento's 100-iteration limit (HTTP 500).
+     *
+     * @dataProvider matchingPathProvider
+     * @param string $path
+     */
+    public function testMatchSkipsAfterWalletControllerForwardedToNoRoute(string $path): void
+    {
+        $this->actionFactoryMock->expects($this->never())->method('create');
+
+        $request = $this->createRequestMock($path, 'cms');
+        $request->method('getBeforeForwardInfo')->with('module_name')->willReturn('authnetcim');
+        $request->expects($this->never())->method('setModuleName');
+
+        $this->assertNull($this->router->match($request));
+    }
+
     private function createRequestMock(string $path, string $moduleName): Http|MockObject
     {
         $request = $this->createMock(Http::class);
