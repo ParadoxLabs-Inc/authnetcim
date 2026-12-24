@@ -47,6 +47,13 @@ class Router implements RouterInterface
     }
 
     /**
+     * Route the Apple Pay domain association paths to the wallet controller.
+     *
+     * When Apple Pay is disabled or has no domain association file, the controller forwards to the 404 page, and
+     * Magento's default router then resets the module to 'cms'. Skip a request that was already forwarded from the
+     * wallet controller, or it would be routed back to the controller until Magento stops at 100 router match
+     * iterations (HTTP 500).
+     *
      * @param RequestInterface $request
      * @return ActionInterface|null
      */
@@ -56,7 +63,8 @@ class Router implements RouterInterface
         $path = trim((string)$request->getPathInfo(), '/');
 
         if (!in_array($path, [self::DOMAIN_ASSOCIATION_PATH, self::DOMAIN_ASSOCIATION_PATH_TXT], true)
-            || $request->getModuleName() === 'authnetcim') {
+            || $request->getModuleName() === 'authnetcim'
+            || $request->getBeforeForwardInfo('module_name') === 'authnetcim') {
             return null;
         }
 
